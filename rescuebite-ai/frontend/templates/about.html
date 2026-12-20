@@ -1,0 +1,24 @@
+{% extends 'base.html' %}{% block content %}
+<div class="container mt-5" style="max-width:900px">
+  <h1 class="section-title">À propos de RescueBite AI</h1>
+  <h4 class="mt-4 section-title">Problématique</h4>
+  <p>Chaque jour, restaurants, boulangeries et commerces alimentaires jettent des produits encore consommables. Le problème est double : le gaspillage, et la difficulté de mettre rapidement en relation un surplus qui expire dans quelques heures avec les personnes qui peuvent en profiter.</p>
+  <h4 class="mt-4 section-title">Pourquoi Redis ?</h4>
+  <ul>
+    <li><b>Temps réel :</b> un surplus a une durée de vie de quelques heures ; les données vivent en mémoire (latence &lt; 1 ms).</li>
+    <li><b>Atomicité :</b> les scripts Lua évitent la survente sans verrou applicatif ni transaction SQL lourde.</li>
+    <li><b>Structures adaptées :</b> classement (Sorted Set), recherche par distance (GEO), journal (Stream), diffusion (Pub/Sub). En SQL, cela demande jointures, index spatiaux, polling et tables supplémentaires.</li>
+  </ul>
+  <h4 class="mt-4 section-title">Structures Redis utilisées</h4>
+  <div class="table-responsive"><table class="table table-sm align-middle">
+    <thead><tr><th>Structure</th><th>Clé</th><th>Rôle</th><th>Commandes</th></tr></thead><tbody>
+    <tr><td>Hash</td><td><code>product:101</code>, <code>user:1</code></td><td>Fiches produits / utilisateurs</td><td>HSET, HGET, HGETALL, HDEL, HINCRBY</td></tr>
+    <tr><td>Sorted Set</td><td><code>products:priority</code>, <code>products:expiry</code></td><td>Classement par priorité ; détection des expirations</td><td>ZADD, ZREVRANGE, ZREM, ZRANGEBYSCORE</td></tr>
+    <tr><td>GEO</td><td><code>shops:locations</code></td><td>Recherche des commerces proches</td><td>GEOADD, GEOSEARCH</td></tr>
+    <tr><td>Stream</td><td><code>events:stream</code></td><td>Journal des événements</td><td>XADD, XRANGE, XREAD</td></tr>
+    <tr><td>Pub/Sub</td><td><code>notify:*</code></td><td>Notifications en direct</td><td>PUBLISH, SUBSCRIBE</td></tr>
+    <tr><td>Set / List</td><td><code>merchant:1:products</code>, <code>user:1:notifications</code></td><td>Index et historique</td><td>SADD, SMEMBERS, LPUSH, LTRIM</td></tr></tbody></table></div>
+  <h4 class="mt-4 section-title">Machine Learning : ce qui est ML, ce qui est règle</h4>
+  <p><span class="chip ml">ML</span> La <b>demande estimée</b> vient d'un Random Forest (scikit-learn) exécuté localement, entraîné sur un <b>jeu de données synthétique</b> (aucune donnée réelle).<br>
+  <span class="chip rule">Règle</span> Le <b>score de priorité</b> et les <b>recommandations</b> sont des règles métier pondérées, détaillées dans la page AI Insights.</p>
+</div>{% endblock %}

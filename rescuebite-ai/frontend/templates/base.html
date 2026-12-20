@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} · RescueBite AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="{{ page }}">
+<nav class="navbar navbar-expand-lg sticky-top"><div class="container">
+  <a class="navbar-brand fw-bold" href="/"><i class="bi bi-recycle brand-dot"></i> RescueBite <span class="brand-dot">AI</span></a>
+  <button class="navbar-toggler bg-light" data-bs-toggle="collapse" data-bs-target="#nv"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="nv">
+    <ul class="navbar-nav me-auto">
+      {% if me and me.role == 'client' %}<li class="nav-item"><a class="nav-link" href="/dashboard"><i class="bi bi-speedometer2"></i> Tableau de bord</a></li>{% endif %}
+      {% if me and me.role == 'merchant' %}<li class="nav-item"><a class="nav-link" href="/merchant"><i class="bi bi-shop"></i> Mon commerce</a></li>
+      <li class="nav-item"><a class="nav-link" href="/merchant/add"><i class="bi bi-plus-circle"></i> Publier</a></li>{% endif %}
+      <li class="nav-item"><a class="nav-link" href="/explore"><i class="bi bi-geo-alt"></i> Explorer</a></li>
+      {% if me %}<li class="nav-item"><a class="nav-link" href="/reservations"><i class="bi bi-bag-check"></i> Réservations</a></li>{% endif %}
+      <li class="nav-item"><a class="nav-link" href="/insights"><i class="bi bi-stars"></i> AI Insights</a></li>
+      <li class="nav-item"><a class="nav-link" href="/about"><i class="bi bi-info-circle"></i> À propos</a></li>
+    </ul>
+    <ul class="navbar-nav align-items-lg-center gap-2">
+    {% if me %}
+      <li class="nav-item dropdown position-relative">
+        <a class="nav-link" href="#" id="bell" data-bs-toggle="dropdown" data-bs-auto-close="outside"><i class="bi bi-bell-fill fs-5"></i><span id="bell-n" class="badge rounded-pill bg-danger bell-badge d-none">0</span></a>
+        <div class="dropdown-menu dropdown-menu-end p-2" style="width:320px"><div class="fw-semibold small px-2">Notifications</div><div id="notif-list" class="small"></div></div>
+      </li>
+      <li class="nav-item"><span class="navbar-text text-white-50 small">{{ me.name }} · {{ 'commerçant' if me.role == 'merchant' else 'client' }}</span></li>
+      <li class="nav-item"><button id="logout" class="btn btn-sm btn-outline-light">Déconnexion</button></li>
+    {% else %}
+      <li class="nav-item"><a class="btn btn-sm btn-light" href="/login">Connexion / Inscription</a></li>
+    {% endif %}
+    </ul>
+  </div>
+</div></nav>
+<div class="toast-wrap" id="toasts"></div>
+<main>{% block content %}{% endblock %}</main>
+<footer class="mt-5 py-4"><div class="container small d-flex flex-wrap justify-content-between">
+  <span><i class="bi bi-recycle"></i> RescueBite AI · TP10 NoSQL · ISET Bizerte</span>
+  <span>Flask · Redis · scikit-learn · données de démonstration identifiées « démo »</span></div></footer>
+<script>window.ME={{ me|tojson }};window.CITIES={{ CITIES|tojson }};window.CATEGORIES={{ CATEGORIES|tojson }};</script>
+<script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/leaflet.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>

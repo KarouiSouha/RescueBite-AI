@@ -1,0 +1,30 @@
+{% extends 'base.html' %}{% block content %}
+<div class="container mt-5" style="max-width:560px">
+  <div class="card flat"><div class="card-body p-4">
+    <ul class="nav nav-pills mb-3"><li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#t-login">Connexion</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#t-reg">Inscription</button></li></ul>
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="t-login">
+        <form id="f-login"><div class="mb-3"><label class="form-label">E-mail</label><input class="form-control" name="email" type="email" required></div>
+          <div class="mb-3"><label class="form-label">Mot de passe</label><input class="form-control" name="password" type="password" required></div>
+          <button class="btn btn-rb w-100">Se connecter</button></form>
+        <p class="small text-muted mt-3 mb-0">Démo : <code>client@demo.tn</code> ou <code>boulangerie@demo.tn</code> / <code>demo1234</code> (après <code>init_redis.py</code>).</p>
+      </div>
+      <div class="tab-pane fade" id="t-reg">
+        <form id="f-reg">
+          <div class="btn-group w-100 mb-3"><input type="radio" class="btn-check" name="role" id="r-c" value="client" checked><label class="btn btn-outline-rb" for="r-c"><i class="bi bi-person"></i> Client</label>
+            <input type="radio" class="btn-check" name="role" id="r-m" value="merchant"><label class="btn btn-outline-rb" for="r-m"><i class="bi bi-shop"></i> Commerçant</label></div>
+          <div class="mb-2"><label class="form-label">Nom</label><input class="form-control" name="name" required></div>
+          <div class="mb-2"><label class="form-label">E-mail</label><input class="form-control" name="email" type="email" required></div>
+          <div class="mb-2"><label class="form-label">Mot de passe (8 caractères min.)</label><input class="form-control" name="password" type="password" minlength="8" required></div>
+          <div id="box-client" class="mb-2"><label class="form-label">Catégorie préférée (optionnel)</label>
+            <select class="form-select" name="pref_category"><option value="">—</option>{% for c in CATEGORIES %}<option>{{ c }}</option>{% endfor %}</select></div>
+          <div id="box-merchant" class="d-none">
+            <div class="mb-2"><label class="form-label">Nom du commerce</label><input class="form-control" name="shop_name"></div>
+            <div class="mb-2"><label class="form-label">Ville</label><select class="form-select" name="city">{% for c in CITIES %}<option>{{ c }}</option>{% endfor %}</select>
+              <div class="form-text">La position du commerce est celle du centre-ville, ou vos coordonnées précises ci-dessous.</div></div>
+            <div class="row g-2 mb-2"><div class="col"><input class="form-control" name="lat" placeholder="Latitude (optionnel)"></div><div class="col"><input class="form-control" name="lon" placeholder="Longitude (optionnel)"></div></div>
+            <button type="button" class="btn btn-sm btn-outline-rb mb-2" id="geo-me"><i class="bi bi-crosshair"></i> Utiliser ma position</button></div>
+          <button class="btn btn-rb w-100 mt-2">Créer mon compte</button>
+        </form></div>
+    </div></div></div></div>{% endblock %}

@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block content %}
+<div class="container mt-4"><h2 class="section-title">{{ 'Réservations reçues' if me.role == 'merchant' else 'Mes réservations' }}</h2>
+  <div class="table-responsive card flat"><table class="table align-middle mb-0"><thead><tr><th>#</th><th>Produit</th><th>{{ 'Client' if me.role == 'merchant' else 'Commerce' }}</th><th>Qté</th><th>Total</th><th>Date</th><th>Statut</th><th></th></tr></thead><tbody id="res-body"></tbody></table></div></div>{% endblock %}

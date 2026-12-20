@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<div class="container mt-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3"><h2 class="section-title mb-0">Bonjour {{ me.name }} 👋</h2>
+    <div class="d-flex gap-2"><button class="btn btn-sm btn-outline-rb" id="loc-btn"><i class="bi bi-crosshair"></i> Ma position</button><span id="loc-label" class="small text-muted align-self-center"></span></div></div>
+  <div class="row g-3" id="stat-cards"></div>
+  <div class="row g-4 mt-1">
+    <div class="col-lg-8"><h5 class="section-title"><i class="bi bi-stars"></i> Recommandé pour vous <span class="chip rule">règles métier</span></h5><div class="row g-3" id="reco"></div></div>
+    <div class="col-lg-4"><div class="card flat"><div class="card-body"><h6 class="section-title">Réservations par catégorie</h6><canvas id="ch-cat"></canvas><div id="ch-cat-msg" class="small text-muted d-none">Aucune réservation pour l'instant.</div></div></div></div>
+  </div>
+  <h5 class="section-title mt-4"><i class="bi bi-alarm"></i> À sauver en priorité</h5><div class="row g-3" id="urgent"></div>
+</div>{% endblock %}

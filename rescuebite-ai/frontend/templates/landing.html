@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block content %}
+<section class="hero"><div class="container"><div class="row align-items-center">
+  <div class="col-lg-7">
+    <span class="chip mb-3"><i class="bi bi-lightning-charge-fill"></i> Redis + Machine Learning local</span>
+    <h1 class="display-4 fw-bold">Sauvons les surplus alimentaires avant qu'il ne soit trop tard.</h1>
+    <p class="lead my-4">Les commerces publient leurs invendus, les habitants les réservent à prix réduit, près de chez eux. Données en temps réel, réservations sans conflit, priorités intelligentes.</p>
+    <a href="/explore" class="btn btn-light btn-lg me-2"><i class="bi bi-search"></i> Voir les surplus</a>
+    {% if not me %}<a href="/login" class="btn btn-outline-light btn-lg">Créer un compte</a>{% endif %}
+  </div>
+  <div class="col-lg-5 d-none d-lg-block text-center"><i class="bi bi-basket3-fill" style="font-size:12rem;color:#86efac"></i></div>
+</div></div></section>
+<div class="container" style="margin-top:-45px"><div class="row g-3" id="landing-stats"></div></div>
+<div class="container mt-5">
+  <h2 class="section-title text-center mb-4">Comment ça marche ?</h2>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="feature"><i class="bi bi-shop"></i><h5 class="mt-2">1. Le commerçant publie</h5><p class="mb-0">Produit, quantité, prix réduit et heure limite. Le surplus entre dans Redis instantanément.</p></div></div>
+    <div class="col-md-4"><div class="feature"><i class="bi bi-geo-alt-fill"></i><h5 class="mt-2">2. Le client trouve</h5><p class="mb-0">Recherche géographique (Redis GEO), recommandations et classement par urgence.</p></div></div>
+    <div class="col-md-4"><div class="feature"><i class="bi bi-bag-check-fill"></i><h5 class="mt-2">3. Réservation atomique</h5><p class="mb-0">Un script Lua garantit qu'aucune unité n'est réservée deux fois, même en cas de concurrence.</p></div></div>
+  </div>
+</div>{% endblock %}

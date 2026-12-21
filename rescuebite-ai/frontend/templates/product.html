@@ -1,3 +1,18 @@
-{% extends 'base.html' %}{% block content %}
-<div class="container mt-4" style="max-width:960px"><a href="/explore" class="small"><i class="bi bi-arrow-left"></i> Retour</a>
-  <div id="detail" class="mt-2"><div class="spinner-wrap"><div class="spinner-border text-success"></div></div></div></div>{% endblock %}
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4" style="max-width:960px">
+
+  <a href="/explore" class="btn btn-sm btn-outline-secondary rounded-pill px-3 mb-3 d-inline-flex align-items-center gap-2">
+    <i class="bi bi-arrow-left"></i>
+    <span>Retour</span>
+  </a>
+
+  <div id="detail" class="mt-2">
+    <div class="spinner-wrap">
+      <div class="spinner-border text-success"></div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
